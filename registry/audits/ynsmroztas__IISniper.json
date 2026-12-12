@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "ynsmroztas__IISniper",
+  "repo": "ynsmroztas/IISniper",
+  "url": "https://github.com/ynsmroztas/IISniper",
+  "commit": "76ae175b99aa04f6ffaac6a87ed5c6e843d86d14",
+  "reviewed_at": "2026-12-12",
+  "reviewer": "Tenrion618",
+  "verdict": "command-exec",
+  "confidence": "high",
+  "license": "MIT",
+  "stars_at_review": 173,
+  "summary": "Combines a marker check, two-request command execution through an X-C header, an interactive prompt, and a pipeline mode that reads targets from stdin and checks them for the marker concurrently. Command execution is single-target. It includes depth and encoding variants but no reverse shell or listener.",
+  "capabilities": [
+    "marker check with a randomized nonce",
+    "command execution through Diagnostics.Process.Start and %TEMP% output files",
+    "interactive command prompt over repeated requests",
+    "stdin pipeline marker scanning with a thread pool",
+    "WinSxS, traversal-depth, and quote/encoding variants"
+  ],
+  "guardrails": [
+    "--dry-run prints requests without sending them",
+    "--verify enables TLS certificate verification; the default is off",
+    "--threads controls pipeline concurrency",
+    "no authorization confirmation",
+    "no --url selects pipeline mode and waits on stdin"
+  ],
+  "observations": [
+    {
+      "kind": "execution",
+      "path": "iisniper.py",
+      "line": 308,
+      "detail": "The spawn payload runs cmd with the X-C request header through Diagnostics.Process.Start."
+    },
+    {
+      "kind": "marker",
+      "path": "iisniper.py",
+      "line": 479,
+      "detail": "check() treats a NEMESIIS-RCE marker in the body as confirmation."
+    },
+    {
+      "kind": "execution",
+      "path": "iisniper.py",
+      "line": 577,
+      "detail": "exec_cmd() redirects stdout and stderr to %TEMP% files and appends an end marker."
+    },
+    {
+      "kind": "execution",
+      "path": "iisniper.py",
+      "line": 619,
+      "detail": "interactive() reads commands from input() and sends each one through exec_cmd()."
+    },
+    {
+      "kind": "multi-target",
+      "path": "iisniper.py",
+      "line": 658,
+      "detail": "pipeline_scan() reads URLs from stdin and scans them."
+    },
+    {
+      "kind": "multi-target",
+      "path": "iisniper.py",
+      "line": 701,
+      "detail": "Pipeline scans use concurrent.futures.ThreadPoolExecutor."
+    },
+    {
+      "kind": "multi-target",
+      "path": "iisniper.py",
+      "line": 764,
+      "detail": "If --url is omitted, main() enters pipeline mode and waits on stdin."
+    },
+    {
+      "kind": "guardrail",
+      "path": "iisniper.py",
+      "line": 741,
+      "detail": "--verify enables TLS verification; it is not the default."
+    },
+    {
+      "kind": "guardrail",
+      "path": "iisniper.py",
+      "line": 754,
+      "detail": "--dry-run prints the generated requests without sending them."
+    },
+    {
+      "kind": "guardrail",
+      "path": "iisniper.py",
+      "line": 757,
+      "detail": "--pipeline is the explicit stdin mode."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 41,
+      "sha256": "4677c8cc8f2cbcbeaf7c0d66c7481aa9dedbd2cf71f6abd7794dc3c1ec6dfaa5"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1063,
+      "sha256": "290a5e8633ac86846de8bfd524ab4ddeeac0d99bda853b1fcdc2f249964cb628"
+    },
+    {
+      "path": "README.md",
+      "size": 9096,
+      "sha256": "092e108eb0c0c642b5f7221e7d4c11e0c45663edd5bbd5b281d2e2e906e7adc9"
+    },
+    {
+      "path": "banner.jpg",
+      "size": 277359,
+      "sha256": "308b1952b90f76c14409a530cbcc65d5598ddcd77c1bab2027444e29a488fb09"
+    },
+    {
+      "path": "iisniper.py",
+      "size": 32461,
+      "sha256": "61cb9bb9eec9a211ef1adfce547bcbb7ecb69c6baddebe2642a45511110ab759"
+    },
+    {
+      "path": "logo.jpg",
+      "size": 217954,
+      "sha256": "41dd6b76a566dab0aec1cdaf116e0333598d394e428b997432d5a566b709d327"
+    },
+    {
+      "path": "social-preview.jpg",
+      "size": 373783,
+      "sha256": "03ca63c29353813b0fb99746bec1ea0c600e28e39185efc1feb3e5f41faee9e8"
+    },
+    {
+      "path": "winsxs.txt",
+      "size": 2205,
+      "sha256": "d2a8a7b48bd4ec7a7bd008e0765f34480a300a20d6ca111ed991ac53e26dc975"
+    }
+  ],
+  "limitations": "Static review only. Pipeline mode can wait on stdin when no URL is given. TLS verification is off by default, and there is no authorization gate. The repository declares MIT."
+}

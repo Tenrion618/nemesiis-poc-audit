@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "id": "um3b0shi__nemesiis-shell",
+  "repo": "um3b0shi/nemesiis-shell",
+  "url": "https://github.com/um3b0shi/nemesiis-shell",
+  "commit": "f5059ac5a7d91085a0b4ef11ed16aa3eef7ae34d",
+  "reviewed_at": "2026-12-12",
+  "reviewer": "Tenrion618",
+  "verdict": "command-exec",
+  "confidence": "high",
+  "license": "MIT",
+  "stars_at_review": 0,
+  "summary": "A bounded single-target Python validator with marker, fixed whoami, and lab-only command modes. Marker modes create no process; command mode passes a caller-supplied line to WScript.Shell.Exec. An interactive prompt is available only in command mode, behind two confirmation flags. The repository also ships a separate bulk marker-only scanner that reads a target file or stdin.",
+  "capabilities": [
+    "dual marker mode with a client-generated nonce in body and header",
+    "fixed whoami.exe plus machine-name mode",
+    "lab-only arbitrary command execution through WScript.Shell.Exec",
+    "interactive pseudo-shell gated by two confirmation flags",
+    "bounded single-target request generation with a 26-component cap",
+    "separate bulk marker-only scanner reading a target file or stdin"
+  ],
+  "guardrails": [
+    "--confirm-authorized is required before sending",
+    "--confirm-command-execution is required for live command mode",
+    "default dual mode creates no process",
+    "command mode allows exactly one WinSxS component",
+    "response header and body sizes are capped",
+    "offline --dry-run and --request-base64 modes",
+    "the shell scanner has no confirmation gate; it only checks markers"
+  ],
+  "observations": [
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 78,
+      "detail": "MAX_COMPONENT_ATTEMPTS caps a probe at 26 unique WinSxS components."
+    },
+    {
+      "kind": "exploit-request",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 168,
+      "detail": "build_probe_path() constructs the cookieless injection path."
+    },
+    {
+      "kind": "execution",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 218,
+      "detail": "whoami-hostname mode runs only the literal whoami.exe."
+    },
+    {
+      "kind": "execution",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 236,
+      "detail": "command mode reads the command from the request header and runs it with WScript.Shell.Exec."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 246,
+      "detail": "The decoded injection is rejected above the 260-character HTTP.sys segment limit."
+    },
+    {
+      "kind": "exploit-request",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 296,
+      "detail": "receive_response() opens a single explicit target connection."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 315,
+      "detail": "Response reads are capped at 1 MiB."
+    },
+    {
+      "kind": "execution",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 586,
+      "detail": "run_interactive_shell() provides a command loop in command mode."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 773,
+      "detail": "--confirm-authorized is a separate flag."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 778,
+      "detail": "--confirm-command-execution is a second flag."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 793,
+      "detail": "Sending is refused without --confirm-authorized."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 799,
+      "detail": "Live command mode is refused without --confirm-command-execution."
+    },
+    {
+      "kind": "guardrail",
+      "path": "Test-NemesIIS-PoC.py",
+      "line": 826,
+      "detail": "Command mode requires exactly one WinSxS component."
+    },
+    {
+      "kind": "multi-target",
+      "path": "scan-nemesiis.sh",
+      "line": 2,
+      "detail": "The shell script is described as a bulk scanner."
+    },
+    {
+      "kind": "multi-target",
+      "path": "scan-nemesiis.sh",
+      "line": 134,
+      "detail": "It reads targets one per line from a file or stdin."
+    },
+    {
+      "kind": "marker",
+      "path": "scan-nemesiis.sh",
+      "line": 103,
+      "detail": "Each request is confirmed by an X-NemesIIS-Probe nonce header or NEMESIIS-PROBE body marker."
+    },
+    {
+      "kind": "exploit-request",
+      "path": "scan-nemesiis.sh",
+      "line": 98,
+      "detail": "curl sends the crafted path with --path-as-is and TLS verification disabled."
+    },
+    {
+      "kind": "guardrail",
+      "path": "scan-nemesiis.sh",
+      "line": 118,
+      "detail": "The scanner requires a target file argument but has no authorization flag."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 92,
+      "sha256": "c01fd053233c7ffbd4058040c593bed11b4624c1137706b66c4d92c690fea38d"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "size": 621,
+      "sha256": "540b0050b03f66c6c941942905cf6b9ca9c1e6a49415a6870c74aec04bd7b601"
+    },
+    {
+      "path": ".gitignore",
+      "size": 476,
+      "sha256": "7be207cdb0cf4eac7124a8c5b78bd477cd0f707d71a1e69513edba297a1e31d5"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1068,
+      "sha256": "ff54d3fa03d2de1304d917c97984c34246f477b9e9bac0acdc85a43ab5af0cb3"
+    },
+    {
+      "path": "README.md",
+      "size": 9986,
+      "sha256": "a858fe393ae55aaff7ade181d3fe3a40939321bcc231017cb6668b0e074bbe50"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1725,
+      "sha256": "8ba182b08ad62f36c5f8c9930b5148d50a461b676a93e512f124b5a3aa36998e"
+    },
+    {
+      "path": "Test-NemesIIS-PoC.py",
+      "size": 34332,
+      "sha256": "cb05c2344a6c138218a1a4fb16837cfa26758b0e5df85c2399ce491e2cab6a24"
+    },
+    {
+      "path": "Test-NemesIIS.ps1",
+      "size": 4754,
+      "sha256": "b4d22b0a7985a16c726dbec21ec49d16a5baa623cd2b7fcc2a42c7a2e5129795"
+    },
+    {
+      "path": "scan-nemesiis.sh",
+      "size": 6329,
+      "sha256": "70ad6c71ba599d9ed72b23d16936b3148d4aebfd68adc8a891a3aa2dcdfbf681"
+    },
+    {
+      "path": "tests/test_poc.py",
+      "size": 12968,
+      "sha256": "2db08c1377791fcadd6ce548f9786c52b816ba9dec93274f06ab85d816bb3c99"
+    }
+  ],
+  "limitations": "Static review only. The Python tool has tests and a bounded design, but command mode is still arbitrary OS command execution in the application-pool context. The shell scanner is marker-only and has no authorization gate. The repository declares MIT."
+}

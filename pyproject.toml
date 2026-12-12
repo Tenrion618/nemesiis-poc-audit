@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocaudit"
+version = "0.1.0"
+description = "Static triage for NemesIIS PoCs and a pinned audit registry"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Tenrion618" }]
+keywords = ["security", "iis", "aspnet", "cve-2026-142748", "poc"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+]
+
+[project.scripts]
+pocaudit = "pocaudit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pocaudit*"]

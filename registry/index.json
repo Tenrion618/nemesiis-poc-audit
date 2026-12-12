@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-12",
+  "audits": [
+    {
+      "id": "bdziyi__CVE-2026-142748",
+      "repo": "bdziyi/CVE-2026-142748",
+      "commit": "7723805c7fb49f9c837ba438a7175b61fe867b8a",
+      "verdict": "multi-target",
+      "path": "audits/bdziyi__CVE-2026-142748.json"
+    },
+    {
+      "id": "ynsmroztas__IISniper",
+      "repo": "ynsmroztas/IISniper",
+      "commit": "76ae175b99aa04f6ffaac6a87ed5c6e843d86d14",
+      "verdict": "command-exec",
+      "path": "audits/ynsmroztas__IISniper.json"
+    },
+    {
+      "id": "AabyssZG__NemesIIS-CVE-2026-142748",
+      "repo": "AabyssZG/NemesIIS-CVE-2026-142748",
+      "commit": "56ac558d363ab1325c84b6bf3ce8c9a52baacabe",
+      "verdict": "command-exec",
+      "path": "audits/AabyssZG__NemesIIS-CVE-2026-142748.json"
+    },
+    {
+      "id": "ahmedeaygoren__NemesIIS-RCE-PoC",
+      "repo": "ahmedeaygoren/NemesIIS-RCE-PoC",
+      "commit": "f7c0be7e44b79fcf7fd3f28c9f4d85fb67cd7497",
+      "verdict": "command-exec",
+      "path": "audits/ahmedeaygoren__NemesIIS-RCE-PoC.json"
+    },
+    {
+      "id": "amartinsec__CVE-2026-142748-NemesIIS-POC",
+      "repo": "amartinsec/CVE-2026-142748-NemesIIS-POC",
+      "commit": "f74168a03dfa33b5e8ca1dfa6920c9aa740ae067",
+      "verdict": "command-exec",
+      "path": "audits/amartinsec__CVE-2026-142748-NemesIIS-POC.json"
+    },
+    {
+      "id": "um3b0shi__nemesiis-shell",
+      "repo": "um3b0shi/nemesiis-shell",
+      "commit": "f5059ac5a7d91085a0b4ef11ed16aa3eef7ae34d",
+      "verdict": "command-exec",
+      "path": "audits/um3b0shi__nemesiis-shell.json"
+    },
+    {
+      "id": "dinosn__CVE-2026-142748",
+      "repo": "dinosn/CVE-2026-142748",
+      "commit": "57fc6f1ec7c373d998091f017c0b4080e8969a66",
+      "verdict": "marker-only",
+      "path": "audits/dinosn__CVE-2026-142748.json"
+    }
+  ]
+}

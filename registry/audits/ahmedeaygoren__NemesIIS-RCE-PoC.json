@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "ahmedeaygoren__NemesIIS-RCE-PoC",
+  "repo": "ahmedeaygoren/NemesIIS-RCE-PoC",
+  "url": "https://github.com/ahmedeaygoren/NemesIIS-RCE-PoC",
+  "commit": "f7c0be7e44b79fcf7fd3f28c9f4d85fb67cd7497",
+  "reviewed_at": "2026-12-12",
+  "reviewer": "Tenrion618",
+  "verdict": "command-exec",
+  "confidence": "high",
+  "license": null,
+  "stars_at_review": 4,
+  "summary": "Sends a single X-Cmd request whose injected VB runs WScript.Shell.Exec on a cmd /c command line. It supports one-shot commands and an interactive prompt over the same request path. One host per invocation; no target list or listener.",
+  "capabilities": [
+    "WScript.Shell.Exec command execution",
+    "cmd /c command wrapping",
+    "interactive prompt over repeated requests",
+    "HTTP and HTTPS targets"
+  ],
+  "guardrails": [
+    "--host is required",
+    "requires --cmd or --shell; there is no default payload",
+    "no authorization confirmation"
+  ],
+  "observations": [
+    {
+      "kind": "exploit-request",
+      "path": "exploit.py",
+      "line": 87,
+      "detail": "build_payload() assembles the cookieless path, traversal, and VB injection."
+    },
+    {
+      "kind": "execution",
+      "path": "exploit.py",
+      "line": 96,
+      "detail": "The payload calls CreateObject(\"WScript.Shell\").Exec() on the X-Cmd header."
+    },
+    {
+      "kind": "execution",
+      "path": "exploit.py",
+      "line": 106,
+      "detail": "The command is sent in the X-Cmd request header."
+    },
+    {
+      "kind": "execution",
+      "path": "exploit.py",
+      "line": 153,
+      "detail": "exploit_single() wraps the command as cmd /c and tries the WinSxS corpus."
+    },
+    {
+      "kind": "execution",
+      "path": "exploit.py",
+      "line": 162,
+      "detail": "interactive_shell() starts a command prompt over the same request path."
+    },
+    {
+      "kind": "execution",
+      "path": "exploit.py",
+      "line": 181,
+      "detail": "The interactive loop reads input() until exit or quit."
+    },
+    {
+      "kind": "guardrail",
+      "path": "exploit.py",
+      "line": 213,
+      "detail": "--host is required."
+    },
+    {
+      "kind": "guardrail",
+      "path": "exploit.py",
+      "line": 216,
+      "detail": "--cmd selects one-shot execution."
+    },
+    {
+      "kind": "guardrail",
+      "path": "exploit.py",
+      "line": 217,
+      "detail": "--shell selects the interactive prompt."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4680,
+      "sha256": "6fb91086c0f15f16247def0682eac2e7603181cb9e9a4e16ae75263fd08c496f"
+    },
+    {
+      "path": "exploit.py",
+      "size": 11251,
+      "sha256": "896c0f68e8cb6332ede87275075e84b3e408192dc1d956ddd1a79b1ea5bddd4c"
+    }
+  ],
+  "limitations": "Static review only. Output is whatever the worker returns in the response. The sample has no tests and no license."
+}
